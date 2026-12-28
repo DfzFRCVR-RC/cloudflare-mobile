@@ -37,7 +37,7 @@ void main() {
     return declared.keys.toSet();
   }
 
-  final template = load('en');
+  final template = load('zh');
   final templateKeys = messageKeys(template);
   final locales = kSupportedLanguages.keys.toList();
 
@@ -56,12 +56,13 @@ void main() {
     }
   });
 
-  test('English is the fallback and the template', () {
-    expect(template['@@locale'], 'en');
-    expect(const AppSettings().locale?.languageCode, 'en');
+  test('Chinese is the only locale and the template', () {
+    expect(template['@@locale'], 'zh');
+    expect(const AppSettings().locale?.languageCode, 'zh');
+    expect(L.supportedLocales.map((l) => l.languageCode), ['zh']);
   });
 
-  for (final code in locales.where((c) => c != 'en')) {
+  for (final code in locales.where((c) => c != 'zh')) {
     group(code, () {
       final arb = load(code);
 

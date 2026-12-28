@@ -33,7 +33,7 @@ class CloudflareMobileApp extends ConsumerWidget {
 
     return DynamicColorBuilder(
       builder: (lightDynamic, darkDynamic) => MaterialApp(
-        title: 'Cloudflare Mobile',
+        title: 'FlareOpen',
         debugShowCheckedModeBanner: false,
         theme: buildTheme(
           dynamicScheme: settings.useDynamicColor ? lightDynamic : null,

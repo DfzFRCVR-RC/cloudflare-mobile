@@ -157,7 +157,7 @@ class _PurgeScreenState extends ConsumerState<PurgeScreen> {
           FilledButton(
             onPressed: () => Navigator.of(
               context,
-            ).pop(controller.text.trim().toUpperCase() == 'PURGE'),
+            ).pop(controller.text.trim().toUpperCase() == '清除'),
             child: Text(l.cachePurgeEverything),
           ),
         ],

@@ -9,13 +9,13 @@ class LZh extends L {
   LZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'Cloudflare Mobile';
+  String get appTitle => 'FlareOpen';
 
   @override
   String get navHome => '主页';
 
   @override
-  String get navZones => '站点';
+  String get navZones => '域名';
 
   @override
   String get navExplorer => 'API';
@@ -39,25 +39,25 @@ class LZh extends L {
   String get scopeAccount => '账户';
 
   @override
-  String get scopeZone => '站点';
+  String get scopeZone => '域名';
 
   @override
   String get scopeAllAccounts => '全部账户';
 
   @override
-  String get scopePickZone => '选择站点';
+  String get scopePickZone => '选择域名';
 
   @override
   String get scopePickAccount => '选择账户';
 
   @override
-  String get scopeMoreZones => '还有更多站点 — 输入以搜索';
+  String get scopeMoreZones => '还有更多域名 — 输入以搜索';
 
   @override
   String get securityIpAccess => 'IP 访问';
 
   @override
-  String get securityPickZone => '请先选择站点 — 安全规则按站点设置。';
+  String get securityPickZone => '请先选择域名 — 安全规则按域名设置。';
 
   @override
   String get securityNoRules => '该阶段暂无规则';
@@ -151,7 +151,7 @@ class LZh extends L {
   String get d1ConfirmTitle => '执行破坏性语句？';
 
   @override
-  String get d1ConfirmHint => '输入 RUN 以确认';
+  String get d1ConfirmHint => '输入“执行”以确认';
 
   @override
   String get zoneTrafficSubtitle => 'Page Rules、负载均衡、等候室';
@@ -279,10 +279,10 @@ class LZh extends L {
   String get authApiTokenBlurb => '推荐。权限完全由你授予，可随时吊销。';
 
   @override
-  String get authGlobalKey => 'Global API Key';
+  String get authGlobalKey => '超级令牌（Global API Key）';
 
   @override
-  String get authGlobalKeyBlurb => '旧方式。对整个账户拥有不受限的访问权。';
+  String get authGlobalKeyBlurb => '旧方式。代表你本人，对整个账户拥有完全访问权。';
 
   @override
   String get authCreateToken => '在控制台创建令牌';
@@ -313,7 +313,7 @@ class LZh extends L {
   String get authEmail => 'Cloudflare 账户邮箱';
 
   @override
-  String get authGlobalKeyField => 'Global API Key';
+  String get authGlobalKeyField => '超级令牌（Global API Key）';
 
   @override
   String get authGlobalKeyWarnTitle => '这将授予账户的完全访问权';
@@ -323,19 +323,19 @@ class LZh extends L {
       'Global API Key 无法按权限或 IP 限制。它能读取和修改账单，也能删除账户。若无特殊理由，请改用 API 令牌。';
 
   @override
-  String get authGlobalKeyConfirm => '输入 UNRESTRICTED 以继续';
+  String get authGlobalKeyConfirm => '输入“完全访问”以继续';
 
   @override
-  String get authProfiles => '配置档案';
+  String get authProfiles => '账号档案';
 
   @override
-  String get authAddProfile => '添加配置档案';
+  String get authAddProfile => '添加账号档案';
 
   @override
   String get authProfileName => '档案名称';
 
   @override
-  String get authSignOut => '移除配置档案';
+  String get authSignOut => '移除账号档案';
 
   @override
   String get lockTitle => '请输入 PIN 码';
@@ -379,13 +379,13 @@ class LZh extends L {
   String get permFixCta => '创建带该权限的令牌';
 
   @override
-  String get zonesTitle => '站点';
+  String get zonesTitle => '域名';
 
   @override
-  String get zonesSearchHint => '搜索站点';
+  String get zonesSearchHint => '搜索域名';
 
   @override
-  String get zonesEmpty => '该账户下没有站点';
+  String get zonesEmpty => '该账户下没有域名';
 
   @override
   String get zoneStatusActive => '已启用';
@@ -481,10 +481,10 @@ class LZh extends L {
   String get cachePurgeEverything => '全部清除';
 
   @override
-  String get cachePurgeEverythingWarn => '将清空该站点的所有缓存文件，源站负载会短时间上升。';
+  String get cachePurgeEverythingWarn => '将清空该域名的所有缓存文件，源站负载会短时间上升。';
 
   @override
-  String get cachePurgeConfirm => '输入 PURGE 以确认';
+  String get cachePurgeConfirm => '输入“清除”以确认';
 
   @override
   String get cachePurgeByUrl => '按 URL 清除';
@@ -612,7 +612,7 @@ class LZh extends L {
   String get settingsLanguage => '语言';
 
   @override
-  String get settingsLanguageSystem => '跟随系统';
+  String get settingsLanguageSystem => '简体中文';
 
   @override
   String get settingsSecurity => '安全';
@@ -718,7 +718,7 @@ class LZh extends L {
   String get pulseZoneNotActiveBody => '在域名服务器指向这里之前，Cloudflare 不会为它提供服务。';
 
   @override
-  String get pulseOpenZone => '打开区域';
+  String get pulseOpenZone => '打开域名';
 
   @override
   String pulseAllZones(int count) {
@@ -871,10 +871,10 @@ class LZh extends L {
   String get moreAlertsSubtitle => '通知策略、最近的告警';
 
   @override
-  String get moreSettingsSubtitle => '主题、语言、配置文件、锁定';
+  String get moreSettingsSubtitle => '主题、账号档案、锁定';
 
   @override
-  String get settingsAddProfileHint => '其他账户或权限不同的令牌';
+  String get settingsAddProfileHint => '其他账户，或权限不同的令牌';
 
   @override
   String get settingsBiometricHint => '保险库密钥由 Keystore 密钥封装，只有指纹验证成功后才能解开。';
@@ -901,7 +901,7 @@ class LZh extends L {
   String get securityEmptyRateLimitBody => '限制单个客户端在一段时间内可发出的请求数，按 IP 和数据中心计算。';
 
   @override
-  String get securityEmptyIpBody => '在整个区域内允许、拦截或质询某个 IP、IP 段、国家或 ASN。';
+  String get securityEmptyIpBody => '在整个域名内允许、拦截或质询某个 IP、IP 段、国家或 ASN。';
 
   @override
   String get devNoWorkers => '此账户没有 Workers';

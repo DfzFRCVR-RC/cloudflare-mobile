@@ -231,7 +231,7 @@ class _AddProfileScreenState extends ConsumerState<AddProfileScreen> {
   }
 
   Future<void> _saveGlobalKey() async {
-    if (_confirm.text.trim().toUpperCase() != 'UNRESTRICTED') {
+    if (_confirm.text.trim().toUpperCase() != '完全访问') {
       setState(() => _error = L.of(context).authGlobalKeyConfirm);
       return;
     }

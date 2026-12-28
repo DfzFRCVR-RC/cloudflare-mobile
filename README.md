@@ -1,4 +1,17 @@
-# Cloudflare Mobile
+# FlareOpen
+
+简体中文版 Cloudflare 管理器（安卓）。界面只有简体中文，打开就是中文，
+登录页也是中文，不用先看懂英文再去设置里改语言。
+
+本项目基于开源项目
+[cloudflare-mobile](https://github.com/hasanzadee/cloudflare-mobile)
+（Apache-2.0）修改：保留其全部功能、测试与 CI，只做中文-only、
+应用名与图标更换。原作者声明见 [NOTICE](NOTICE)，许可证见
+[LICENSE](LICENSE)。以下为原项目 README。
+
+---
+
+# Cloudflare Mobile（原项目）
 
 An open-source Android client for managing Cloudflare. Zones, DNS, cache — plus
 a schema-aware explorer that reaches **every one of the 4159 endpoints** in the

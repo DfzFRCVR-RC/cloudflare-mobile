@@ -20,7 +20,7 @@ void main() {
   Future<void> open(
     WidgetTester tester,
     String type, {
-    Locale locale = const Locale('en'),
+    Locale locale = const Locale('zh'),
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;

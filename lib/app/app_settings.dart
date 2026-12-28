@@ -13,7 +13,7 @@ import '../auth/application/auth_providers.dart';
 class AppSettings {
   const AppSettings({
     this.themeMode = ThemeMode.system,
-    this.locale = const Locale('en'),
+    this.locale = const Locale('zh'),
     this.useDynamicColor = false,
     this.blockScreenshots = true,
     this.autoLock = const Duration(minutes: 1),
@@ -80,7 +80,6 @@ class AppSettingsController extends Notifier<AppSettings> {
     final prefs = await ref.read(sharedPrefsProvider.future);
     _prefs = prefs;
 
-    final localeTag = prefs.getString(_kLocale);
     final lockSeconds = prefs.getInt(_kAutoLock);
 
     state = AppSettings(
@@ -92,11 +91,10 @@ class AppSettingsController extends Notifier<AppSettings> {
       // Three distinct states, and collapsing any two of them loses something:
       // absent means the user has never chosen (English), empty means they
       // chose "System", and a tag is an explicit language.
-      locale: switch (localeTag) {
-        null => const Locale('en'),
-        '' => null,
-        final tag => Locale(tag),
-      },
+      // Chinese only: any stored choice from another build is ignored,
+      // so the login screen can never come up in a language the user
+      // cannot read.
+      locale: const Locale('zh'),
       useDynamicColor: prefs.getBool(_kDynamic) ?? false,
       blockScreenshots: prefs.getBool(_kSecure) ?? true,
       autoLock: lockSeconds == null

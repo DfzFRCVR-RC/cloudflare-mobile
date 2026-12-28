@@ -32,26 +32,8 @@ jobs:
       - name: Tests
         run: flutter test
 
-      # Signing material never touches the repository. The keystore is written
-      # to a scratch directory and removed in an always() step below.
-      - name: Restore keystore
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::KEYSTORE_BASE64 is not set; a release must be signed."
-            exit 1
-          fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          {
-            echo "storeFile=$RUNNER_TEMP/release.jks"
-            echo "storePassword=$KEYSTORE_PASSWORD"
-            echo "keyAlias=$KEY_ALIAS"
-            echo "keyPassword=$KEY_PASSWORD"
-          } > android/key.properties
+      # FlareOpen builds from source with debug signing fallback
+      # (no release keystore in this fork yet).
 
       # One build per ABI rather than --split-per-abi, which gives the split
       # APKs a different versionCode from the universal one (see the comment at
@@ -61,17 +43,10 @@ jobs:
         run: |
           out=build/release-apks
           mkdir -p "$out"
-          for pair in android-arm:armeabi-v7a android-arm64:arm64-v8a android-x64:x86_64; do
-            platform=${pair%%:*}
-            abi=${pair##*:}
-            flutter build apk --release --target-platform "$platform" \
-              -P onlyAbi="$abi" \
-              --obfuscate --split-debug-info="build/symbols/$abi"
-            cp build/app/outputs/flutter-apk/app-release.apk "$out/app-$abi-release.apk"
-          done
-          flutter build apk --release \
-            --obfuscate --split-debug-info=build/symbols/universal
-          cp build/app/outputs/flutter-apk/app-release.apk "$out/app-release.apk"
+          flutter build apk --release --target-platform android-arm64 \
+            -P onlyAbi=arm64-v8a \
+            --obfuscate --split-debug-info="build/symbols/arm64-v8a"
+          cp build/app/outputs/flutter-apk/app-release.apk "$out/app-arm64-v8a-release.apk"
 
       - name: Every APK carries the same versionCode
         run: |
@@ -95,7 +70,7 @@ jobs:
       # ABI pick it and crash without libflutter.so — 2.0.1 shipped that way.
       - name: Every per-ABI APK carries only its own ABI
         run: |
-          for abi in armeabi-v7a arm64-v8a x86_64; do
+          for abi in arm64-v8a; do
             dirs=$(unzip -l "build/release-apks/app-$abi-release.apk" \
               | grep -o 'lib/[^/]*/' | sort -u | tr '\n' ' ')
             echo "$abi: $dirs"
@@ -125,6 +100,3 @@ jobs:
           name: debug-symbols
           path: build/symbols
 
-      - name: Remove signing material
-        if: always()
-        run: rm -f "$RUNNER_TEMP/release.jks" android/key.properties

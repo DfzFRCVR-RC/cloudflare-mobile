@@ -193,7 +193,7 @@ class _D1ConsoleScreenState extends ConsumerState<D1ConsoleScreen> {
           FilledButton(
             onPressed: () => Navigator.of(
               context,
-            ).pop(controller.text.trim().toUpperCase() == 'RUN'),
+            ).pop(controller.text.trim().toUpperCase() == '执行'),
             child: Text(l.d1Run),
           ),
         ],

@@ -31,7 +31,7 @@ const bool _dark = bool.fromEnvironment('SHOWCASE_DARK');
 /// tap below goes through the app's own strings, so any language works.
 const String _lang = String.fromEnvironment(
   'SHOWCASE_LANG',
-  defaultValue: 'en',
+  defaultValue: 'zh',
 );
 
 const _zones = [

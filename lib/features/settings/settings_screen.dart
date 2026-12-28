@@ -6,7 +6,6 @@ import '../../app/theme.dart';
 import '../../auth/application/auth_providers.dart';
 import '../../auth/presentation/add_profile_screen.dart';
 import '../../l10n/app_localizations.dart';
-import '../../l10n/supported_languages.dart';
 import '../../ui/ds/ds.dart';
 
 String _autoLockLabel(L l, Duration d) {
@@ -74,25 +73,6 @@ class SettingsScreen extends ConsumerWidget {
                 value: ui.useDynamicColor,
                 onChanged: (v) => controller.setDynamicColor(enabled: v),
               ),
-              ListTile(
-                leading: const Icon(Icons.translate),
-                title: Text(l.settingsLanguage),
-                trailing: DropdownButton<String>(
-                  value: ui.locale?.languageCode ?? '',
-                  underline: const SizedBox.shrink(),
-                  items: [
-                    DropdownMenuItem(
-                      value: '',
-                      child: Text(l.settingsLanguageSystem),
-                    ),
-                    for (final e in kSupportedLanguages.entries)
-                      DropdownMenuItem(value: e.key, child: Text(e.value)),
-                  ],
-                  onChanged: (v) => controller.setLocale(
-                    v == null || v.isEmpty ? null : Locale(v),
-                  ),
-                ),
-              ),
             ],
           ),
 
@@ -111,7 +91,11 @@ class SettingsScreen extends ConsumerWidget {
                           : null,
                     ),
                     title: Text(p.label),
-                    subtitle: Text(p.credential.method.name),
+                    subtitle: Text(
+                      p.credential.isUnrestricted
+                          ? l.authGlobalKey
+                          : l.authApiToken,
+                    ),
                     trailing: p.id == auth.activeId
                         ? const Icon(Icons.check)
                         : IconButton(
