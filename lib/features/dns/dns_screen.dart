@@ -440,7 +440,7 @@ class _RecordRow extends StatelessWidget {
   }
 
   String _meta() => [
-    if (record.priority != null) 'priority ${record.priority}',
+    if (record.priority != null) '优先级 ${record.priority}',
     if (record.ttl != null) 'TTL ${ttlLabel(record.ttl!.toInt())}',
     if (record.comment != null && record.comment!.isNotEmpty) record.comment!,
   ].join(' · ');

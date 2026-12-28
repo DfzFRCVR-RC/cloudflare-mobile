@@ -397,7 +397,7 @@ void main() {
     // A pending zone is the kind of thing Pulse exists to surface.
     await waitFor(
       tester,
-      find.text('second.dev is pending'),
+      find.text('second.dev：pending'),
       what: 'the pending-zone notice',
     );
 
@@ -409,7 +409,7 @@ void main() {
     tester,
   ) async {
     await onboard(tester);
-    await openTab(tester, 'Zones');
+    await openTab(tester, '域名');
 
     expect(find.text('example.com'), findsOneWidget);
     expect(find.text('second.dev'), findsOneWidget);
@@ -431,14 +431,14 @@ void main() {
     expect(find.text('A'), findsWidgets);
     expect(find.text('MX'), findsWidgets);
     // The prototype dropped MX priority entirely.
-    expect(find.textContaining('priority 10'), findsOneWidget);
+    expect(find.textContaining('优先级 10'), findsOneWidget);
   });
 
   testWidgets('creating a DNS record posts what the form was filled with', (
     tester,
   ) async {
     await onboard(tester);
-    await openTab(tester, 'Zones');
+    await openTab(tester, '域名');
     await tapAt(
       tester,
       find.text('example.com'),
@@ -461,8 +461,8 @@ void main() {
     // lazy, so on a short screen the lower fields are not merely off-view —
     // they are absent, and enterText on an empty finder throws "Bad state: No
     // element", which reads nothing like "your field wasn't built".
-    await scrollToInSheet(tester, field('Name'));
-    await tester.enterText(field('Name'), 'api');
+    await scrollToInSheet(tester, field('名称'));
+    await tester.enterText(field('名称'), 'api');
     await scrollToInSheet(tester, field('内容'));
     await tester.enterText(field('内容'), '198.51.100.7');
     await tester.pumpAndSettle();
@@ -496,7 +496,7 @@ void main() {
     tester,
   ) async {
     await onboard(tester);
-    await openTab(tester, 'Security');
+    await openTab(tester, '安全');
 
     // Reported bug: the zone chip only existed once a zone was already set,
     // so this screen was a dead end.
@@ -520,7 +520,7 @@ void main() {
 
   testWidgets('toggling a WAF rule sends the whole rule back', (tester) async {
     await onboard(tester);
-    await openTab(tester, 'Security');
+    await openTab(tester, '安全');
     // Two of them: the scope-bar chip and the empty state's button. Either
     // opens the picker; the button is the one a user actually reaches for.
     await tapAt(
@@ -560,7 +560,7 @@ void main() {
     tester,
   ) async {
     await onboard(tester);
-    await openTab(tester, 'Security');
+    await openTab(tester, '安全');
     await tapAt(
       tester,
       find.text('选择域名').last,
@@ -617,7 +617,7 @@ void main() {
 
   testWidgets('a second credential can be added after setup', (tester) async {
     await onboard(tester);
-    await openTab(tester, 'More');
+    await openTab(tester, '更多');
     await tapAt(tester, find.text('设置'), settle: const Duration(seconds: 3));
 
     await tapAt(
@@ -672,37 +672,26 @@ void main() {
     expect(find.text('全部账户'), findsNothing);
   });
 
-  testWidgets('language and theme can be changed and stick', (tester) async {
+  testWidgets('settings are Chinese only, theme can be changed', (
+    tester,
+  ) async {
     await onboard(tester);
-    await openTab(tester, 'More');
+    await openTab(tester, '更多');
     expect(find.text('设置'), findsOneWidget);
     await tapAt(tester, find.text('设置'), settle: const Duration(seconds: 3));
 
-    // English is the default regardless of the device locale.
-    expect(find.text('语言'), findsOneWidget, reason: onScreen(tester));
-    expect(find.text('主题'), findsOneWidget);
+    // Chinese only: no language picker to get lost in.
+    expect(find.text('主题'), findsOneWidget, reason: onScreen(tester));
+    expect(find.text('语言'), findsNothing);
+    expect(find.text('English'), findsNothing);
 
-    await tapAt(tester, find.text('English'));
-    await tapAt(tester, find.text('Русский').last);
-    await scrollToTop(tester);
-
-    expect(find.text('Язык'), findsOneWidget, reason: onScreen(tester));
-    expect(find.text('Тема'), findsOneWidget, reason: onScreen(tester));
-
-    // The theme switcher is a SegmentedButton, so its label is also its state.
-    await tapAt(tester, find.text('Тёмная'));
-    expect(find.text('Тёмная'), findsWidgets);
-
-    // And back, which also proves the switch is not one-way.
-    await tapAt(tester, find.text('Русский').first);
-    await tapAt(tester, find.text('English').last);
-    await scrollToTop(tester);
-    expect(find.text('语言'), findsOneWidget, reason: onScreen(tester));
+    await tapAt(tester, find.text('深色'));
+    expect(find.text('深色'), findsWidgets);
   });
 
   testWidgets('locking requires the PIN again', (tester) async {
     await onboard(tester);
-    await openTab(tester, 'More');
+    await openTab(tester, '更多');
     expect(find.text('设置'), findsOneWidget);
     await tapAt(tester, find.text('设置'), settle: const Duration(seconds: 3));
 
@@ -715,7 +704,7 @@ void main() {
     // outlive the swap that shows the lock screen, so this is the assertion
     // that matters: the thing being locked away is off the screen.
     expect(find.text('立即锁定'), findsNothing);
-    expect(find.text('语言'), findsNothing);
+    expect(find.text('主题'), findsNothing);
 
     await tester.enterText(find.byType(TextField).first, '9999');
     await tapAt(tester, find.text('解锁'), settle: const Duration(seconds: 10));
@@ -733,7 +722,7 @@ void main() {
   ) async {
     await onboard(tester);
 
-    await openTab(tester, 'More');
+    await openTab(tester, '更多');
     // Parsing 3.6 MB of spec JSON happens in a background isolate.
     await tapAt(
       tester,
@@ -744,7 +733,7 @@ void main() {
     // A concrete count proves the whole generated index parsed, not merely
     // that the screen rendered. Matched by shape so a spec refresh does not
     // break the test — the anchors keep it from also matching the search hint.
-    expect(find.textContaining(RegExp(r'^\d{3,5} endpoints$')), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^\d{3,5} 个端点$')), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).first, 'dns_records');
     await tester.pumpAndSettle(const Duration(seconds: 3));
