@@ -196,7 +196,7 @@ class _DnsEditorSheetState extends ConsumerState<DnsEditorSheet> {
                   decoration: InputDecoration(
                     labelText: field.required
                         ? field.label
-                        : '${field.label} (optional)',
+                        : '${field.label}（可选）',
                     hintText: field.hint,
                   ),
                   keyboardType: field.kind == DnsFieldKind.number

@@ -86,6 +86,13 @@
   "commonUnlock": "解锁",
   "onboardWelcomeTitle": "在手机上管理 Cloudflare",
   "onboardWelcomeBody": "域名、DNS、缓存，以及全部 {count} 个 API 端点。除了发往 Cloudflare 的请求，没有任何数据离开设备 — 本应用没有其他联网权限。",
+  "@onboardWelcomeBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "authChooseMethod": "选择登录方式",
   "authApiToken": "API 令牌",
   "authApiTokenBlurb": "推荐。权限完全由你授予，可随时吊销。",
@@ -120,6 +127,13 @@
   "permTitle": "权限",
   "permNotificationAccess": "通知访问权限",
   "permMissing": "凭据缺少以下权限：{permissions}",
+  "@permMissing": {
+    "placeholders": {
+      "permissions": {
+        "type": "String"
+      }
+    }
+  },
   "permFixCta": "创建带该权限的令牌",
   "zonesTitle": "域名",
   "zonesSearchHint": "搜索域名",
@@ -129,6 +143,13 @@
   "zoneNameservers": "域名服务器",
   "dnsTitle": "DNS",
   "dnsRecords": "{count, plural, =0{没有记录} other{{count} 条记录}}",
+  "@dnsRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dnsAddRecord": "添加记录",
   "dnsEditRecord": "编辑记录",
   "dnsType": "类型",
@@ -141,10 +162,51 @@
   "dnsComment": "备注",
   "dnsTags": "标签",
   "dnsFieldRequired": "{field}为必填项",
+  "@dnsFieldRequired": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
   "dnsFieldNotNumber": "{field}必须是数字",
+  "@dnsFieldNotNumber": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
   "dnsFieldNotWholeNumber": "{field}必须是整数",
+  "@dnsFieldNotWholeNumber": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
   "dnsFieldOutOfRange": "{field}必须介于 {min} 和 {max} 之间",
+  "@dnsFieldOutOfRange": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "dnsDeleteConfirm": "删除 {name}？",
+  "@dnsDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dnsExport": "导出为 BIND 文件",
   "dnsSearchHint": "搜索记录",
   "cachePurgeTitle": "清除缓存",
@@ -177,6 +239,13 @@
   "zonePurgeSubtitle": "按 URL、主机、前缀、标签 — 或全部",
   "explorerTitle": "API 浏览器",
   "explorerSubtitle": "{count} 个端点",
+  "@explorerSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "explorerSearchHint": "搜索端点",
   "explorerSend": "发送请求",
   "explorerDeprecated": "已弃用",
@@ -213,6 +282,13 @@
   "errServer": "Cloudflare 返回了服务器错误",
   "errUnknown": "出了点问题",
   "dsTypeToConfirm": "输入 {word} 以确认",
+  "@dsTypeToConfirm": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "pulseTitle": "概览",
   "pulseRequests24h": "请求 · 最近 24 小时",
   "pulseCredentialProblem": "令牌有问题",
@@ -220,12 +296,43 @@
   "pulseAttention": "需要关注",
   "pulseAllClear": "目前一切正常。",
   "pulseTunnelDown": "隧道 {name} 已中断",
+  "@pulseTunnelDown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "pulseTunnelDegraded": "隧道 {name} 运行不稳定",
+  "@pulseTunnelDegraded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "pulseOpenTunnels": "打开隧道",
   "pulseZoneNotActive": "{name}：{status}",
+  "@pulseZoneNotActive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "pulseZoneNotActiveBody": "在域名服务器指向这里之前，Cloudflare 不会为它提供服务。",
   "pulseOpenZone": "打开域名",
   "pulseAllZones": "全部 {count}",
+  "@pulseAllZones": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "zoneQuickActions": "快捷操作",
   "zoneUnderAttack": "遭受攻击",
   "zoneUnderAttackCaption": "验证所有人",
@@ -235,6 +342,13 @@
   "zoneDevMode": "开发模式",
   "zoneDevModeCaption": "3 小时不缓存",
   "zoneDevModeLeft": "剩余 {time}",
+  "@zoneDevModeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "zoneDevModeNote": "Cloudflare 将在三小时内停止缓存，之后自动关闭此模式。在此期间，源站承担全部负载。",
   "zonePurgeCaption": "URL 或全部",
   "zoneLast24h": "最近 24 小时",
@@ -245,9 +359,23 @@
   "zoneOpenDashboard": "在 Cloudflare 控制台中打开",
   "zonePaused": "已暂停",
   "zoneNotActiveTitle": "域名状态：{status}",
+  "@zoneNotActiveTitle": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "zoneNotActiveBody": "请在注册商处设置这些域名服务器。Cloudflare 检测到后就会开始为该域名提供服务。",
   "zoneCopyNameservers": "复制域名服务器",
   "zoneSslWeakTitle": "SSL 处于 {mode} 模式",
+  "@zoneSslWeakTitle": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
   "zoneSslWeakBody": "Cloudflare 到源站的连接未经验证，可能被读取或篡改。",
   "zoneSslUseStrict": "切换到 Full (strict)",
   "zoneSslStrictNote": "源站必须提供有效证书（免费的 Cloudflare Origin CA 证书即可），否则访问者会看到 526 错误。",
@@ -256,11 +384,39 @@
   "zoneTurnOn": "开启",
   "zoneApply": "应用",
   "zoneChangeTitle": "要更改{setting}吗？",
+  "@zoneChangeTitle": {
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      }
+    }
+  },
   "pulseAnalyticsPartial": "此令牌无法查看以下域名的分析数据：{count}",
+  "@pulseAnalyticsPartial": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dnsStateProxied": "已代理",
   "dnsStateDnsOnly": "仅 DNS",
   "dnsProxyOnTitle": "要通过 Cloudflare 代理 {name} 吗？",
+  "@dnsProxyOnTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dnsProxyOffTitle": "要停止代理 {name} 吗？",
+  "@dnsProxyOffTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dnsProxyOnNote": "流量将经过 Cloudflare：可缓存、受保护，源站地址保持隐藏。开启期间 TTL 由 Cloudflare 管理。",
   "dnsProxyOffNote": "访问者将直接连接源站，其 IP 地址会公开，Cloudflare 的缓存和防火墙不再作用于此名称。",
   "dnsEmptyTitle": "还没有记录",
@@ -286,6 +442,13 @@
   "ztNoApps": "没有 Access 应用",
   "ztNoGatewayRules": "没有 Gateway 规则",
   "ztConnectors": "{count} 个连接器",
+  "@ztConnectors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "onboardTokenBody": "已有令牌就直接粘贴到下面。没有的话，可以点下方按钮去浏览器创建（可选，不点不会跳转）。",
   "onboardPresetFull": "读写",
   "onboardPresetDns": "仅 DNS",

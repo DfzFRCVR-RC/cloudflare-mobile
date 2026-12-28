@@ -111,7 +111,7 @@ void main() {
 
   testWidgets('CAA flags above 255 are refused', (tester) async {
     await open(tester, 'CAA');
-    await fill(tester, {'标志': '256', 'Tag': 'issue', '值': 'letsencrypt.org'});
+    await fill(tester, {'标志': '256', '标签': 'issue', '值': 'letsencrypt.org'});
     await save(tester);
 
     expect(find.text('标志必须介于 0 和 255 之间'), findsOneWidget);
@@ -147,15 +147,15 @@ void main() {
   ) async {
     await open(tester, 'LOC');
     await fill(tester, {
-      'Latitude degrees': '37',
-      'Latitude minutes': '46',
+      '纬度（度）': '37',
+      '纬度（分）': '46',
       '纬度（秒）': '46.123',
-      'Latitude direction': 'N',
-      'Longitude degrees': '122',
-      'Longitude minutes': '23',
-      'Longitude seconds': '35,5',
-      'Longitude direction': 'W',
-      'Altitude (m) (optional)': '-12.5',
+      '纬度方向': 'N',
+      '经度（度）': '122',
+      '经度（分）': '23',
+      '经度（秒）': '35,5',
+      '经度方向': 'W',
+      '海拔（米）（可选）': '-12.5',
     });
     await save(tester);
 
@@ -168,14 +168,14 @@ void main() {
   testWidgets('LOC seconds stop below 60', (tester) async {
     await open(tester, 'LOC');
     await fill(tester, {
-      'Latitude degrees': '37',
-      'Latitude minutes': '46',
+      '纬度（度）': '37',
+      '纬度（分）': '46',
       '纬度（秒）': '60',
-      'Latitude direction': 'N',
-      'Longitude degrees': '122',
-      'Longitude minutes': '23',
-      'Longitude seconds': '35',
-      'Longitude direction': 'W',
+      '纬度方向': 'N',
+      '经度（度）': '122',
+      '经度（分）': '23',
+      '经度（秒）': '35',
+      '经度方向': 'W',
     });
     await save(tester);
 

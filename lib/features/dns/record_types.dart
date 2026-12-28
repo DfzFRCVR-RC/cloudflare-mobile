@@ -70,46 +70,42 @@ class DnsRecordType {
 const List<DnsRecordType> kDnsRecordTypes = [
   DnsRecordType(
     name: 'A',
-    description: 'IPv4 address',
+    description: 'IPv4 地址',
     proxyable: true,
     contentHint: '192.0.2.1',
   ),
   DnsRecordType(
     name: 'AAAA',
-    description: 'IPv6 address',
+    description: 'IPv6 地址',
     proxyable: true,
     contentHint: '2001:db8::1',
   ),
   DnsRecordType(
     name: 'CNAME',
-    description: 'Alias to another name',
+    description: '指向另一个名称的别名',
     proxyable: true,
     contentHint: 'example.com',
   ),
   DnsRecordType(
     name: 'TXT',
-    description: 'Free-form text, SPF, DKIM, verification',
+    description: '自由文本、SPF、DKIM、验证',
     contentHint: 'v=spf1 include:_spf.example.com ~all',
   ),
   DnsRecordType(
     name: 'MX',
-    description: 'Mail exchanger',
+    description: '邮件服务器',
     hasPriority: true,
     contentHint: 'mail.example.com',
   ),
   DnsRecordType(
     name: 'NS',
-    description: 'Delegation to another nameserver',
+    description: '委派给其他域名服务器',
     contentHint: 'ns1.example.com',
   ),
-  DnsRecordType(
-    name: 'PTR',
-    description: 'Reverse lookup',
-    contentHint: 'example.com',
-  ),
+  DnsRecordType(name: 'PTR', description: '反向解析', contentHint: 'example.com'),
   DnsRecordType(
     name: 'SRV',
-    description: 'Service location',
+    description: '服务定位',
     usesContent: false,
     dataFields: [
       DnsField(
@@ -138,7 +134,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
   ),
   DnsRecordType(
     name: 'CAA',
-    description: 'Which CAs may issue certificates',
+    description: '哪些 CA 可以签发证书',
     usesContent: false,
     dataFields: [
       DnsField(
@@ -154,7 +150,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
   ),
   DnsRecordType(
     name: 'TLSA',
-    description: 'TLS certificate association',
+    description: 'TLS 证书关联',
     usesContent: false,
     dataFields: [
       DnsField(
@@ -183,7 +179,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
   ),
   DnsRecordType(
     name: 'SSHFP',
-    description: 'SSH host key fingerprint',
+    description: 'SSH 主机密钥指纹',
     usesContent: false,
     dataFields: [
       DnsField(
@@ -205,7 +201,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
   ),
   DnsRecordType(
     name: 'DS',
-    description: 'DNSSEC delegation signer',
+    description: 'DNSSEC 委派签名',
     usesContent: false,
     dataFields: [
       DnsField(
@@ -234,7 +230,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
   ),
   DnsRecordType(
     name: 'DNSKEY',
-    description: 'DNSSEC public key',
+    description: 'DNSSEC 公钥',
     usesContent: false,
     dataFields: [
       DnsField(
@@ -263,7 +259,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
   ),
   DnsRecordType(
     name: 'NAPTR',
-    description: 'Naming authority pointer',
+    description: '命名权威指针',
     usesContent: false,
     dataFields: [
       DnsField(
@@ -288,7 +284,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
   ),
   DnsRecordType(
     name: 'CERT',
-    description: 'Certificate',
+    description: '证书',
     usesContent: false,
     dataFields: [
       DnsField(
@@ -317,7 +313,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
   ),
   DnsRecordType(
     name: 'SMIMEA',
-    description: 'S/MIME certificate association',
+    description: 'S/MIME 证书关联',
     usesContent: false,
     dataFields: [
       DnsField(
@@ -346,7 +342,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
   ),
   DnsRecordType(
     name: 'URI',
-    description: 'Redirect target with priority and weight',
+    description: '带优先级和权重的重定向目标',
     usesContent: false,
     hasPriority: true,
     dataFields: [
@@ -362,7 +358,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
   ),
   DnsRecordType(
     name: 'SVCB',
-    description: 'Service binding',
+    description: '服务绑定',
     usesContent: false,
     dataFields: [
       DnsField(
@@ -378,7 +374,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
   ),
   DnsRecordType(
     name: 'HTTPS',
-    description: 'HTTPS service binding',
+    description: 'HTTPS 服务绑定',
     usesContent: false,
     dataFields: [
       DnsField(
@@ -394,7 +390,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
   ),
   DnsRecordType(
     name: 'LOC',
-    description: 'Geographic location',
+    description: '地理位置',
     usesContent: false,
     dataFields: [
       DnsField(
@@ -483,7 +479,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
   ),
   DnsRecordType(
     name: 'OPENPGPKEY',
-    description: 'OpenPGP public key',
+    description: 'OpenPGP 公钥',
     contentHint: 'base64 key material',
   ),
 ];
