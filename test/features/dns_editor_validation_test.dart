@@ -68,7 +68,7 @@ void main() {
     }
   }
 
-  Future<void> save(WidgetTester tester, [String label = 'Save']) async {
+  Future<void> save(WidgetTester tester, [String label = '保存']) async {
     final button = find.widgetWithText(FilledButton, label);
     await tester.ensureVisible(button);
     await tester.tap(button);
@@ -185,7 +185,7 @@ void main() {
 
   testWidgets('the messages follow the app language', (tester) async {
     await open(tester, 'A', locale: const Locale('zh'));
-    await save(tester, 'Speichern');
+    await save(tester);
 
     expect(find.text('内容为必填项'), findsOneWidget);
     expect(saved, isEmpty);
