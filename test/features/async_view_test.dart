@@ -120,7 +120,7 @@ void main() {
     // The dashboard's own wording, led by the menu it sits under, and the fix
     // button that used to be dead code because no caller ever passed
     // onFixPermissions.
-    expect(find.text('域名 · Zone WAF — Edit'), findsOneWidget);
+    expect(find.text('Zone · Zone WAF — Edit'), findsOneWidget);
     expect(find.text('创建带该权限的令牌'), findsOneWidget);
   });
 

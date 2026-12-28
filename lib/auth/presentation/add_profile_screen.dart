@@ -106,17 +106,6 @@ class _AddProfileScreenState extends ConsumerState<AddProfileScreen> {
   Widget _tokenForm(L l) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      OutlinedButton.icon(
-        onPressed: () => launchUrl(
-          TokenTemplate.userToken(TokenTemplate.full),
-          mode: LaunchMode.externalApplication,
-        ),
-        icon: const Icon(Icons.open_in_new),
-        label: Text(l.authCreateToken),
-      ),
-      const SizedBox(height: 12),
-      ManualPermissions(permissions: TokenTemplate.full),
-      const SizedBox(height: 20),
       _labelField(l),
       const SizedBox(height: 12),
       TextField(
@@ -135,6 +124,17 @@ class _AddProfileScreenState extends ConsumerState<AddProfileScreen> {
         onPressed: _busy ? null : _saveToken,
         child: Text(_busy ? l.authVerifying : l.authVerify),
       ),
+      const SizedBox(height: 28),
+      OutlinedButton.icon(
+        onPressed: () => launchUrl(
+          TokenTemplate.userToken(TokenTemplate.full),
+          mode: LaunchMode.externalApplication,
+        ),
+        icon: const Icon(Icons.open_in_new),
+        label: Text(l.authCreateToken),
+      ),
+      const SizedBox(height: 12),
+      ManualPermissions(permissions: TokenTemplate.full),
     ],
   );
 
@@ -259,7 +259,7 @@ class _AddProfileScreenState extends ConsumerState<AddProfileScreen> {
 
     try {
       final client = ref.read(candidateClientProvider)(credential);
-      await client.send(method: 'GET', path: 'user/tokens/verify');
+      await client.send(method: 'GET', path: credential.verifyPath);
 
       await ref
           .read(authProvider.notifier)

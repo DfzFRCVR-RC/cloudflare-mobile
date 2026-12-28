@@ -75,12 +75,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  const srv = {
-    'Priority': '10',
-    'Weight': '60',
-    'Port': '5060',
-    'Target': 'sip.example.com',
-  };
+  const srv = {'优先级': '10', '权重': '60', '端口': '5060', '目标': 'sip.example.com'};
 
   Map<String, Object?> savedData() =>
       saved.single.data!.toJson().cast<String, Object?>();
@@ -89,7 +84,7 @@ void main() {
     tester,
   ) async {
     await open(tester, 'SRV');
-    await fill(tester, {...srv, 'Port': '70000'});
+    await fill(tester, {...srv, '端口': '70000'});
     await save(tester);
 
     expect(find.text('端口必须介于 0 和 65535 之间'), findsOneWidget);
@@ -98,7 +93,7 @@ void main() {
 
   testWidgets('text in a number field is refused', (tester) async {
     await open(tester, 'SRV');
-    await fill(tester, {...srv, 'Port': 'abc'});
+    await fill(tester, {...srv, '端口': 'abc'});
     await save(tester);
 
     expect(find.text('端口必须是整数'), findsOneWidget);
@@ -107,7 +102,7 @@ void main() {
 
   testWidgets('a fraction in a whole-number field is refused', (tester) async {
     await open(tester, 'SRV');
-    await fill(tester, {...srv, 'Weight': '1.5'});
+    await fill(tester, {...srv, '权重': '1.5'});
     await save(tester);
 
     expect(find.text('权重必须是整数'), findsOneWidget);
@@ -116,11 +111,7 @@ void main() {
 
   testWidgets('CAA flags above 255 are refused', (tester) async {
     await open(tester, 'CAA');
-    await fill(tester, {
-      'Flags': '256',
-      'Tag': 'issue',
-      'Value': 'letsencrypt.org',
-    });
+    await fill(tester, {'标志': '256', 'Tag': 'issue', '值': 'letsencrypt.org'});
     await save(tester);
 
     expect(find.text('标志必须介于 0 和 255 之间'), findsOneWidget);
@@ -129,7 +120,7 @@ void main() {
 
   testWidgets('an MX priority above 65535 is refused', (tester) async {
     await open(tester, 'MX');
-    await fill(tester, {'Content': 'mail.example.com', 'Priority': '70000'});
+    await fill(tester, {'内容': 'mail.example.com', '优先级': '70000'});
     await save(tester);
 
     expect(find.text('优先级必须介于 0 和 65535 之间'), findsOneWidget);
@@ -158,7 +149,7 @@ void main() {
     await fill(tester, {
       'Latitude degrees': '37',
       'Latitude minutes': '46',
-      'Latitude seconds': '46.123',
+      '纬度（秒）': '46.123',
       'Latitude direction': 'N',
       'Longitude degrees': '122',
       'Longitude minutes': '23',
@@ -179,7 +170,7 @@ void main() {
     await fill(tester, {
       'Latitude degrees': '37',
       'Latitude minutes': '46',
-      'Latitude seconds': '60',
+      '纬度（秒）': '60',
       'Latitude direction': 'N',
       'Longitude degrees': '122',
       'Longitude minutes': '23',

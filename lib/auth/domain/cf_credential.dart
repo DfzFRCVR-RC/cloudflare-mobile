@@ -34,6 +34,14 @@ sealed class CfCredential {
   /// Headers to attach to every request.
   Map<String, String> get authHeaders;
 
+  /// Endpoint that proves this credential works.
+  ///
+  /// `user/tokens/verify` only accepts a Bearer API token — sending the
+  /// global key there fails with `Missing "Authorization" header` even
+  /// though the X-Auth headers are correct. The global key instead proves
+  /// itself against `user`, which it can always read.
+  String get verifyPath;
+
   /// True when the credential is known to be unusable right now.
   bool get isExpired => false;
 
@@ -87,6 +95,9 @@ class ApiTokenCredential extends CfCredential {
   Map<String, String> get authHeaders => {'Authorization': 'Bearer $token'};
 
   @override
+  String get verifyPath => 'user/tokens/verify';
+
+  @override
   Map<String, Object?> toJson() => {
     'method': method.name,
     'id': id,
@@ -124,6 +135,9 @@ class GlobalKeyCredential extends CfCredential {
     'X-Auth-Email': email,
     'X-Auth-Key': apiKey,
   };
+
+  @override
+  String get verifyPath => 'user';
 
   @override
   Map<String, Object?> toJson() => {

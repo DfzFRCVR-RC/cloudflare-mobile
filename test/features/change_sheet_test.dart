@@ -62,7 +62,7 @@ void main() {
 
   testWidgets('apply confirms, cancel and dismiss do not', (tester) async {
     await open(tester);
-    await tester.tap(find.text('应用'));
+    await tester.tap(find.text('Apply'));
     await tester.pumpAndSettle();
 
     await open(tester);

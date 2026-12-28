@@ -463,8 +463,8 @@ void main() {
     // element", which reads nothing like "your field wasn't built".
     await scrollToInSheet(tester, field('Name'));
     await tester.enterText(field('Name'), 'api');
-    await scrollToInSheet(tester, field('Content'));
-    await tester.enterText(field('Content'), '198.51.100.7');
+    await scrollToInSheet(tester, field('内容'));
+    await tester.enterText(field('内容'), '198.51.100.7');
     await tester.pumpAndSettle();
 
     await scrollToInSheet(tester, find.text('保存'));

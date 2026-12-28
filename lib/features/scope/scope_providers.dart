@@ -69,6 +69,10 @@ final accountsProvider = FutureProvider.autoDispose<List<Account>>((ref) async {
 /// `success`, so an expired or disabled token looked identical to a working one
 /// until the next request failed.
 final tokenStatusProvider = FutureProvider.autoDispose<String?>((ref) async {
+  // The verify endpoint only accepts Bearer tokens; a global key would
+  // always report a problem here even when it works fine.
+  final credential = ref.watch(authProvider).valueOrNull?.credential;
+  if (credential != null && credential.isUnrestricted) return 'active';
   final api = ref.watch(cfApiProvider);
   final result = await api.accounts.verifyToken(
     cancelToken: autoCancelToken(ref),

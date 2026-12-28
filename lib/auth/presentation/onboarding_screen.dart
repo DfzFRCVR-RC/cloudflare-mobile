@@ -123,14 +123,33 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       const SizedBox(height: 8),
       Text(l.onboardTokenBody, style: Theme.of(context).textTheme.bodyMedium),
       const SizedBox(height: 16),
-      // Full access leads: it is the one that makes every screen work, and
-      // anyone who wants less already knows they do.
+      // Paste first: most people already have a token, and nothing here
+      // may jump to the browser before they ask for it.
+      TextField(
+        controller: _token,
+        decoration: InputDecoration(
+          labelText: l.authPasteToken,
+          hintText: l.authTokenHint,
+        ),
+        maxLines: 2,
+        autocorrect: false,
+        enableSuggestions: false,
+      ),
+      if (_error != null) _errorText(_error!),
+      const SizedBox(height: 16),
+      FilledButton(
+        onPressed: _busy ? null : _verifyToken,
+        child: Text(_busy ? l.authVerifying : l.authVerify),
+      ),
+      const SizedBox(height: 28),
+      Text(l.authCreateToken, style: context.title),
+      const SizedBox(height: 12),
       Wrap(
         spacing: 8,
         runSpacing: 8,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          FilledButton.icon(
+          OutlinedButton.icon(
             onPressed: () => _choose(TokenTemplate.full),
             icon: const Icon(Icons.all_inclusive),
             label: Text(l.onboardPresetFull),
@@ -149,23 +168,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       ),
       const SizedBox(height: 12),
       ManualPermissions(permissions: _preset),
-      const SizedBox(height: 20),
-      TextField(
-        controller: _token,
-        decoration: InputDecoration(
-          labelText: l.authPasteToken,
-          hintText: l.authTokenHint,
-        ),
-        maxLines: 2,
-        autocorrect: false,
-        enableSuggestions: false,
-      ),
-      if (_error != null) _errorText(_error!),
-      const SizedBox(height: 16),
-      FilledButton(
-        onPressed: _busy ? null : _verifyToken,
-        child: Text(_busy ? l.authVerifying : l.authVerify),
-      ),
     ],
   );
 
@@ -275,7 +277,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     });
     final client = ref.read(candidateClientProvider)(credential);
     try {
-      await client.send(method: 'GET', path: 'user/tokens/verify');
+      await client.send(method: 'GET', path: credential.verifyPath);
       if (!mounted) return;
       setState(() {
         _pending = credential;
