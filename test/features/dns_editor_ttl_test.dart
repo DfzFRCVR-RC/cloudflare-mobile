@@ -40,7 +40,7 @@ void main() {
   ) async {
     await open(tester, 14400);
     expect(find.text('4 h'), findsOneWidget);
-    expect(find.text('Auto'), findsNothing);
+    expect(find.text('自动'), findsNothing);
   });
 
   testWidgets('the dashboard\'s 15 min choice is shown as itself', (
@@ -48,6 +48,6 @@ void main() {
   ) async {
     await open(tester, 900);
     expect(find.text('15 min'), findsOneWidget);
-    expect(find.text('Auto'), findsNothing);
+    expect(find.text('自动'), findsNothing);
   });
 }

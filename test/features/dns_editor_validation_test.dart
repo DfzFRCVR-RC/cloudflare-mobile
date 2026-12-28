@@ -92,7 +92,7 @@ void main() {
     await fill(tester, {...srv, 'Port': '70000'});
     await save(tester);
 
-    expect(find.text('Port must be between 0 and 65535'), findsOneWidget);
+    expect(find.text('端口必须介于 0 和 65535 之间'), findsOneWidget);
     expect(saved, isEmpty);
   });
 
@@ -101,7 +101,7 @@ void main() {
     await fill(tester, {...srv, 'Port': 'abc'});
     await save(tester);
 
-    expect(find.text('Port must be a whole number'), findsOneWidget);
+    expect(find.text('端口必须是整数'), findsOneWidget);
     expect(saved, isEmpty);
   });
 
@@ -110,7 +110,7 @@ void main() {
     await fill(tester, {...srv, 'Weight': '1.5'});
     await save(tester);
 
-    expect(find.text('Weight must be a whole number'), findsOneWidget);
+    expect(find.text('权重必须是整数'), findsOneWidget);
     expect(saved, isEmpty);
   });
 
@@ -123,7 +123,7 @@ void main() {
     });
     await save(tester);
 
-    expect(find.text('Flags must be between 0 and 255'), findsOneWidget);
+    expect(find.text('标志必须介于 0 和 255 之间'), findsOneWidget);
     expect(saved, isEmpty);
   });
 
@@ -132,7 +132,7 @@ void main() {
     await fill(tester, {'Content': 'mail.example.com', 'Priority': '70000'});
     await save(tester);
 
-    expect(find.text('Priority must be between 0 and 65535'), findsOneWidget);
+    expect(find.text('优先级必须介于 0 和 65535 之间'), findsOneWidget);
     expect(saved, isEmpty);
   });
 
@@ -188,18 +188,15 @@ void main() {
     });
     await save(tester);
 
-    expect(
-      find.text('Latitude seconds must be between 0 and 59.999'),
-      findsOneWidget,
-    );
+    expect(find.text('纬度（秒）必须介于 0 和 59.999 之间'), findsOneWidget);
     expect(saved, isEmpty);
   });
 
   testWidgets('the messages follow the app language', (tester) async {
-    await open(tester, 'A', locale: const Locale('de'));
+    await open(tester, 'A', locale: const Locale('zh'));
     await save(tester, 'Speichern');
 
-    expect(find.text('Inhalt ist erforderlich'), findsOneWidget);
+    expect(find.text('内容为必填项'), findsOneWidget);
     expect(saved, isEmpty);
   });
 }

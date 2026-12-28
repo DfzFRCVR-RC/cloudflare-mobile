@@ -60,9 +60,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Pick a zone'), findsOneWidget);
+    expect(find.text('选择域名'), findsOneWidget);
 
-    await tester.tap(find.text('Pick a zone'));
+    await tester.tap(find.text('选择域名'));
     await tester.pumpAndSettle();
 
     expect(find.text('example.com'), findsOneWidget);
@@ -99,14 +99,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Pick a zone'));
+    await tester.tap(find.text('选择域名'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('example.com'));
     await tester.pumpAndSettle();
 
     expect(captured.read(scopeProvider).zoneId, 'z1');
     expect(find.text('example.com'), findsOneWidget);
-    expect(find.text('Pick a zone'), findsNothing);
+    expect(find.text('选择域名'), findsNothing);
   });
 
   testWidgets('zone search asks the server rather than filtering the page', (
@@ -128,7 +128,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Pick a zone'));
+    await tester.tap(find.text('选择域名'));
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextField), 'shop');
@@ -167,7 +167,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Pick a zone'));
+    await tester.tap(find.text('选择域名'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull, reason: 'opening the sheet');
 
@@ -194,7 +194,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('All accounts').last);
+    await tester.tap(find.text('全部账户').last);
     await tester.pumpAndSettle();
 
     for (final a in accounts) {
@@ -216,11 +216,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('All accounts').last);
+    await tester.tap(find.text('全部账户').last);
     await tester.pumpAndSettle();
 
     // The sheet is up regardless: a dead button was the original bug.
-    expect(find.text('Account'), findsOneWidget);
-    expect(find.text('Retry'), findsOneWidget);
+    expect(find.text('账户'), findsOneWidget);
+    expect(find.text('重试'), findsOneWidget);
   });
 }

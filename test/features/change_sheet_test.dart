@@ -62,11 +62,11 @@ void main() {
 
   testWidgets('apply confirms, cancel and dismiss do not', (tester) async {
     await open(tester);
-    await tester.tap(find.text('Apply'));
+    await tester.tap(find.text('应用'));
     await tester.pumpAndSettle();
 
     await open(tester);
-    await tester.tap(find.text('Cancel'));
+    await tester.tap(find.text('取消'));
     await tester.pumpAndSettle();
 
     // Dismissing by tapping the scrim must read as "no", not as a null that

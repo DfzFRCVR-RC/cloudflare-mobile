@@ -140,7 +140,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('Pick a zone'), findsWidgets);
+        expect(find.text('选择域名'), findsWidgets);
         expect(
           tester.takeException(),
           isNull,

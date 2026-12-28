@@ -178,11 +178,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
         min: 0,
         max: 2,
       ),
-      DnsField(
-        key: 'certificate',
-        label: '证书',
-        kind: DnsFieldKind.multiline,
-      ),
+      DnsField(key: 'certificate', label: '证书', kind: DnsFieldKind.multiline),
     ],
   ),
   DnsRecordType(
@@ -204,11 +200,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
         min: 0,
         max: 2,
       ),
-      DnsField(
-        key: 'fingerprint',
-        label: '指纹',
-        kind: DnsFieldKind.multiline,
-      ),
+      DnsField(key: 'fingerprint', label: '指纹', kind: DnsFieldKind.multiline),
     ],
   ),
   DnsRecordType(
@@ -266,11 +258,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
         min: 0,
         max: 255,
       ),
-      DnsField(
-        key: 'public_key',
-        label: '公钥',
-        kind: DnsFieldKind.multiline,
-      ),
+      DnsField(key: 'public_key', label: '公钥', kind: DnsFieldKind.multiline),
     ],
   ),
   DnsRecordType(
@@ -324,11 +312,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
         min: 0,
         max: 255,
       ),
-      DnsField(
-        key: 'certificate',
-        label: '证书',
-        kind: DnsFieldKind.multiline,
-      ),
+      DnsField(key: 'certificate', label: '证书', kind: DnsFieldKind.multiline),
     ],
   ),
   DnsRecordType(
@@ -357,11 +341,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
         min: 0,
         max: 2,
       ),
-      DnsField(
-        key: 'certificate',
-        label: '证书',
-        kind: DnsFieldKind.multiline,
-      ),
+      DnsField(key: 'certificate', label: '证书', kind: DnsFieldKind.multiline),
     ],
   ),
   DnsRecordType(
@@ -393,12 +373,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
         max: 65535,
       ),
       DnsField(key: 'target', label: '目标'),
-      DnsField(
-        key: 'value',
-        label: '参数',
-        required: false,
-        hint: 'alpn="h2"',
-      ),
+      DnsField(key: 'value', label: '参数', required: false, hint: 'alpn="h2"'),
     ],
   ),
   DnsRecordType(
@@ -414,12 +389,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
         max: 65535,
       ),
       DnsField(key: 'target', label: '目标'),
-      DnsField(
-        key: 'value',
-        label: '参数',
-        required: false,
-        hint: 'alpn="h2"',
-      ),
+      DnsField(key: 'value', label: '参数', required: false, hint: 'alpn="h2"'),
     ],
   ),
   DnsRecordType(
@@ -449,11 +419,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
         max: 59.999,
         decimal: true,
       ),
-      DnsField(
-        key: 'lat_direction',
-        label: '纬度方向',
-        hint: 'N or S',
-      ),
+      DnsField(key: 'lat_direction', label: '纬度方向', hint: 'N or S'),
       DnsField(
         key: 'long_degrees',
         label: '经度（度）',
@@ -476,11 +442,7 @@ const List<DnsRecordType> kDnsRecordTypes = [
         max: 59.999,
         decimal: true,
       ),
-      DnsField(
-        key: 'long_direction',
-        label: '经度方向',
-        hint: 'E or W',
-      ),
+      DnsField(key: 'long_direction', label: '经度方向', hint: 'E or W'),
       DnsField(
         key: 'altitude',
         label: '海拔（米）',

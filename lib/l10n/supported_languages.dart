@@ -5,6 +5,4 @@
 /// picker and no other locale to fall into.
 library;
 
-const Map<String, String> kSupportedLanguages = {
-  'zh': '简体中文',
-};
+const Map<String, String> kSupportedLanguages = {'zh': '简体中文'};

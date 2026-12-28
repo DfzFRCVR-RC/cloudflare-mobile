@@ -77,9 +77,9 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(tester.takeException(), isNull);
-        expect(find.text('No internet connection'), findsOneWidget);
+        expect(find.text('没有网络连接'), findsOneWidget);
 
-        await tester.tap(find.text('Retry'));
+        await tester.tap(find.text('重试'));
         expect(retried, 1);
       });
 
@@ -97,7 +97,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(tester.takeException(), isNull);
-        expect(find.text('Nothing here yet'), findsOneWidget);
+        expect(find.text('这里还什么都没有'), findsOneWidget);
       });
     });
   }
@@ -120,8 +120,8 @@ void main() {
     // The dashboard's own wording, led by the menu it sits under, and the fix
     // button that used to be dead code because no caller ever passed
     // onFixPermissions.
-    expect(find.text('Zone · Zone WAF — Edit'), findsOneWidget);
-    expect(find.text('Create a token with this permission'), findsOneWidget);
+    expect(find.text('域名 · Zone WAF — Edit'), findsOneWidget);
+    expect(find.text('创建带该权限的令牌'), findsOneWidget);
   });
 
   testWidgets('the fix offer lists every by-hand permission, not just one', (
@@ -143,7 +143,7 @@ void main() {
 
     // The fresh token the button leads to would otherwise fix this screen and
     // fail on the next one that needs a keyless permission.
-    expect(find.text('Add these by hand'), findsOneWidget);
+    expect(find.text('这些需要手动添加'), findsOneWidget);
     expect(
       find.textContaining('Turnstile', findRichText: true),
       findsOneWidget,
@@ -161,6 +161,6 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Add these by hand'), findsNothing);
+    expect(find.text('这些需要手动添加'), findsNothing);
   });
 }

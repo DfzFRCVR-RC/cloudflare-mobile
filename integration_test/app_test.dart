@@ -346,17 +346,17 @@ void main() {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle(const Duration(seconds: 2));
 
-    await tapAt(tester, find.text('API token'));
+    await tapAt(tester, find.text('API 令牌'));
 
     await tester.enterText(find.byType(TextField).first, 'a-plausible-token');
     await tester.pumpAndSettle();
     await tapAt(
       tester,
-      find.text('Verify and continue'),
+      find.text('验证并继续'),
       settle: const Duration(milliseconds: 300),
     );
 
-    await waitFor(tester, find.text('Set a PIN'), what: 'the PIN step');
+    await waitFor(tester, find.text('设置 PIN 码'), what: 'the PIN step');
     final pinFields = find.byType(TextField);
     await tester.enterText(pinFields.at(0), '1234');
     await tester.enterText(pinFields.at(1), '1234');
@@ -366,10 +366,10 @@ void main() {
     // — and slower on a cold CI runner than on a warm desktop.
     await tapAt(
       tester,
-      find.text('Continue'),
+      find.text('继续'),
       settle: const Duration(milliseconds: 300),
     );
-    await waitFor(tester, find.text('Zones'), what: 'the app shell');
+    await waitFor(tester, find.text('域名'), what: 'the app shell');
     await tester.pumpAndSettle();
   }
 
@@ -391,7 +391,7 @@ void main() {
     // The defect was that it never arrived, not that it was slow — asserting on
     // the first frame only measured how fast the emulator felt that morning.
     await waitFor(tester, find.text('active'), what: 'the credential status');
-    await waitFor(tester, find.text('All 2'), what: 'the zone count');
+    await waitFor(tester, find.text('全部 2'), what: 'the zone count');
     await waitFor(tester, find.text('second.dev'), what: 'the zone list');
 
     // A pending zone is the kind of thing Pulse exists to surface.
@@ -401,7 +401,7 @@ void main() {
       what: 'the pending-zone notice',
     );
 
-    expect(find.text('Token problem'), findsNothing);
+    expect(find.text('令牌有问题'), findsNothing);
     expect(find.text('—'), findsNothing);
   });
 
@@ -450,11 +450,7 @@ void main() {
       settle: const Duration(seconds: 3),
     );
 
-    await tapAt(
-      tester,
-      find.text('Add record'),
-      settle: const Duration(seconds: 2),
-    );
+    await tapAt(tester, find.text('添加记录'), settle: const Duration(seconds: 2));
 
     // By label, not by index: the DNS screen has its own search field, and
     // which one `find.byType(TextField).at(n)` lands on is paint order.
@@ -471,8 +467,8 @@ void main() {
     await tester.enterText(field('Content'), '198.51.100.7');
     await tester.pumpAndSettle();
 
-    await scrollToInSheet(tester, find.text('Save'));
-    await tapAt(tester, find.text('Save'), settle: const Duration(seconds: 3));
+    await scrollToInSheet(tester, find.text('保存'));
+    await tapAt(tester, find.text('保存'), settle: const Duration(seconds: 3));
 
     // With the reason attached, a failure here says which validation message
     // is on screen instead of "Bad state: No element".
@@ -504,12 +500,12 @@ void main() {
 
     // Reported bug: the zone chip only existed once a zone was already set,
     // so this screen was a dead end.
-    expect(find.text('Pick a zone'), findsWidgets);
+    expect(find.text('选择域名'), findsWidgets);
     // Two of them: the scope-bar chip and the empty state's button. Either
     // opens the picker; the button is the one a user actually reaches for.
     await tapAt(
       tester,
-      find.text('Pick a zone').last,
+      find.text('选择域名').last,
       settle: const Duration(seconds: 3),
     );
     await tapAt(
@@ -529,7 +525,7 @@ void main() {
     // opens the picker; the button is the one a user actually reaches for.
     await tapAt(
       tester,
-      find.text('Pick a zone').last,
+      find.text('选择域名').last,
       settle: const Duration(seconds: 3),
     );
     await tapAt(
@@ -567,7 +563,7 @@ void main() {
     await openTab(tester, 'Security');
     await tapAt(
       tester,
-      find.text('Pick a zone').last,
+      find.text('选择域名').last,
       settle: const Duration(seconds: 3),
     );
     await tapAt(
@@ -592,15 +588,15 @@ void main() {
     );
 
     final expression = find.ancestor(
-      of: find.text('Expression'),
+      of: find.text('表达式'),
       matching: find.byType(TextField),
     );
     await scrollToInSheet(tester, expression);
     await tester.enterText(expression, '(ip.src.country ne "AZ")');
     await tester.pumpAndSettle();
 
-    await scrollToInSheet(tester, find.text('Save'));
-    await tapAt(tester, find.text('Save'), settle: const Duration(seconds: 3));
+    await scrollToInSheet(tester, find.text('保存'));
+    await tapAt(tester, find.text('保存'), settle: const Duration(seconds: 3));
 
     final posts = requests.where((r) => r.method == 'POST').toList();
     expect(
@@ -622,43 +618,32 @@ void main() {
   testWidgets('a second credential can be added after setup', (tester) async {
     await onboard(tester);
     await openTab(tester, 'More');
-    await tapAt(
-      tester,
-      find.text('Settings'),
-      settle: const Duration(seconds: 3),
-    );
+    await tapAt(tester, find.text('设置'), settle: const Duration(seconds: 3));
 
     await tapAt(
       tester,
-      find.text('Add profile'),
+      find.text('添加账号档案'),
       settle: const Duration(seconds: 2),
     );
 
     // This used to open the Cloudflare website and end there.
-    await tapAt(tester, find.text('API token'));
+    await tapAt(tester, find.text('API 令牌'));
 
     await tester.enterText(
-      find.ancestor(
-        of: find.text('Profile name'),
-        matching: find.byType(TextField),
-      ),
+      find.ancestor(of: find.text('档案名称'), matching: find.byType(TextField)),
       'Client',
     );
     await tester.enterText(
       find.ancestor(
-        of: find.text('Paste your API token'),
+        of: find.text('粘贴你的 API 令牌'),
         matching: find.byType(TextField),
       ),
       'a-second-token',
     );
     await tester.pumpAndSettle();
 
-    await scrollToInSheet(tester, find.text('Verify and continue'));
-    await tapAt(
-      tester,
-      find.text('Verify and continue'),
-      settle: const Duration(seconds: 5),
-    );
+    await scrollToInSheet(tester, find.text('验证并继续'));
+    await tapAt(tester, find.text('验证并继续'), settle: const Duration(seconds: 5));
 
     // Back on Settings, listing both. The profiles sit below the appearance
     // section, so the list has to be at the top for both to be built.
@@ -672,7 +657,7 @@ void main() {
 
     await tapAt(
       tester,
-      find.text('All accounts').last,
+      find.text('全部账户').last,
       settle: const Duration(seconds: 3),
     );
 
@@ -684,22 +669,18 @@ void main() {
     await tapAt(tester, find.text('Side Project'));
     // The chip now carries the chosen account.
     expect(find.text('Side Project'), findsOneWidget);
-    expect(find.text('All accounts'), findsNothing);
+    expect(find.text('全部账户'), findsNothing);
   });
 
   testWidgets('language and theme can be changed and stick', (tester) async {
     await onboard(tester);
     await openTab(tester, 'More');
-    expect(find.text('Settings'), findsOneWidget);
-    await tapAt(
-      tester,
-      find.text('Settings'),
-      settle: const Duration(seconds: 3),
-    );
+    expect(find.text('设置'), findsOneWidget);
+    await tapAt(tester, find.text('设置'), settle: const Duration(seconds: 3));
 
     // English is the default regardless of the device locale.
-    expect(find.text('Language'), findsOneWidget, reason: onScreen(tester));
-    expect(find.text('Theme'), findsOneWidget);
+    expect(find.text('语言'), findsOneWidget, reason: onScreen(tester));
+    expect(find.text('主题'), findsOneWidget);
 
     await tapAt(tester, find.text('English'));
     await tapAt(tester, find.text('Русский').last);
@@ -716,52 +697,32 @@ void main() {
     await tapAt(tester, find.text('Русский').first);
     await tapAt(tester, find.text('English').last);
     await scrollToTop(tester);
-    expect(find.text('Language'), findsOneWidget, reason: onScreen(tester));
+    expect(find.text('语言'), findsOneWidget, reason: onScreen(tester));
   });
 
   testWidgets('locking requires the PIN again', (tester) async {
     await onboard(tester);
     await openTab(tester, 'More');
-    expect(find.text('Settings'), findsOneWidget);
-    await tapAt(
-      tester,
-      find.text('Settings'),
-      settle: const Duration(seconds: 3),
-    );
+    expect(find.text('设置'), findsOneWidget);
+    await tapAt(tester, find.text('设置'), settle: const Duration(seconds: 3));
 
-    await scrollTo(tester, find.text('Auto-lock'));
-    await scrollTo(tester, find.text('Lock now'));
-    await tapAt(
-      tester,
-      find.text('Lock now'),
-      settle: const Duration(seconds: 3),
-    );
+    await scrollTo(tester, find.text('自动锁定'));
+    await scrollTo(tester, find.text('立即锁定'));
+    await tapAt(tester, find.text('立即锁定'), settle: const Duration(seconds: 3));
 
-    expect(
-      find.text('Enter your PIN'),
-      findsOneWidget,
-      reason: onScreen(tester),
-    );
+    expect(find.text('请输入 PIN 码'), findsOneWidget, reason: onScreen(tester));
     // And the screen we were on is gone, not merely covered. Pushed routes
     // outlive the swap that shows the lock screen, so this is the assertion
     // that matters: the thing being locked away is off the screen.
-    expect(find.text('Lock now'), findsNothing);
-    expect(find.text('Language'), findsNothing);
+    expect(find.text('立即锁定'), findsNothing);
+    expect(find.text('语言'), findsNothing);
 
     await tester.enterText(find.byType(TextField).first, '9999');
-    await tapAt(
-      tester,
-      find.text('Unlock'),
-      settle: const Duration(seconds: 10),
-    );
-    expect(find.text('Wrong PIN'), findsOneWidget);
+    await tapAt(tester, find.text('解锁'), settle: const Duration(seconds: 10));
+    expect(find.text('PIN 码错误'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).first, '1234');
-    await tapAt(
-      tester,
-      find.text('Unlock'),
-      settle: const Duration(seconds: 15),
-    );
+    await tapAt(tester, find.text('解锁'), settle: const Duration(seconds: 15));
 
     // Back in, with data — the client is rebuilt on unlock too.
     expect(find.text('active'), findsOneWidget);
@@ -776,7 +737,7 @@ void main() {
     // Parsing 3.6 MB of spec JSON happens in a background isolate.
     await tapAt(
       tester,
-      find.text('API explorer'),
+      find.text('API 浏览器'),
       settle: const Duration(seconds: 20),
     );
 
